@@ -9,7 +9,9 @@ if [ "${SKIP_BREW_UPDATE:-0}" != "1" ]; then
 fi
 
 core_build="$package_root/build-native-core"
-cmake -S "$package_root/core" -B "$core_build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0
+MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-27.0}"
+export MACOSX_DEPLOYMENT_TARGET
+cmake -S "$package_root/core" -B "$core_build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOSX_DEPLOYMENT_TARGET"
 cmake --build "$core_build" --target openconnect-core-helper openvpn-core-helper
 
 OPENCONNECT_CORE_LIBRARY_DIR="$core_build" \
@@ -17,7 +19,7 @@ OPENCONNECT_CORE_HELPER="$core_build/openconnect-core-helper" \
 OPENVPN_CORE_HELPER="$core_build/openvpn-core-helper" \
   "$package_root/macos/build-native-app.sh" "$output" release
 
-version="${APP_VERSION:-2.1.0}"
+version="${APP_VERSION:-2.2.0}"
 archive="$(dirname "$output")/openconnect-gui-${version}-macos-arm64.zip"
 checksum="${archive}.sha256"
 

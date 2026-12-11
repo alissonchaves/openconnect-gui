@@ -3,7 +3,8 @@
 Native macOS VPN client for OpenConnect and OpenVPN, built with SwiftUI,
 AppKit and a C++ core.
 
-The current product targets Apple Silicon and macOS 26 or newer (Darwin 25).
+Version 2.2.0 targets Apple Silicon and requires macOS 27.0 or newer. The
+previous 2.1.0 release remains available for macOS 26.0 systems.
 The application bundle contains OpenConnect, GnuTLS, OpenVPN, `vpnc-script`
 and the required dynamic libraries, so Homebrew is only needed to build or
 install/update the release—not at runtime.
@@ -42,13 +43,13 @@ runtime dependencies, signs the app, and generates:
 Set the release version explicitly:
 
 ```bash
-APP_VERSION=2.1.0 macos/build-native-release.sh /tmp/OpenConnect-for-Mac
+APP_VERSION=2.2.0 macos/build-native-release.sh /tmp/OpenConnect-for-Mac
 ```
 
 For a build using the currently installed dependency versions:
 
 ```bash
-SKIP_BREW_UPDATE=1 APP_VERSION=2.1.0 \
+SKIP_BREW_UPDATE=1 APP_VERSION=2.2.0 \
   macos/build-native-release.sh /tmp/OpenConnect-for-Mac
 ```
 

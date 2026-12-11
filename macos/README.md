@@ -5,7 +5,7 @@ core. The macOS app uses the C bridge in `CoreBridge`.
 
 ## Requirements
 
-- macOS 26 or newer (Darwin 25);
+- macOS 27.0 or newer for version 2.2.0; version 2.1.0 remains the release for macOS 26.0;
 - Apple Silicon (ARM64);
 - Xcode Command Line Tools, including Swift 5.9 or newer;
 - CMake and a C++17 compiler;
@@ -54,8 +54,14 @@ OPENVPN_CORE_HELPER="$PWD/build-native-core/openvpn-core-helper" \
 For the complete release workflow, which updates Homebrew dependencies first:
 
 ```bash
-macos/build-native-release.sh /tmp/OpenConnect-for-Mac
+  macos/build-native-release.sh /tmp/OpenConnect-for-Mac
 ```
+
+The release build defaults to a macOS 27.0 deployment target. Its verifier
+checks every bundled Mach-O executable and library and fails if any requires a
+newer macOS version. The current installed GnuTLS bottle requires macOS 27.2,
+so it must be rebuilt from source against the 27.0 target before packaging.
+Version 2.1.0 remains the release for macOS 26.0.
 
 The release script also creates
 `openconnect-gui-VERSION-macos-arm64.zip` and its `.sha256` file. Copy the

@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <cstring>
 #include <iostream>
+#include <cstdlib>
 #include <thread>
 #include <unistd.h>
 #include <string>
@@ -49,6 +50,12 @@ const char* option(int argc, char** argv, const char* name)
 
 int main(int argc, char** argv)
 {
+    // AuthorizationExecuteWithPrivileges starts helpers with a reduced
+    // environment. vpnc-script relies on standard macOS command line tools
+    // (scutil, networksetup, route, awk, sed, and others) being on PATH.
+    // Set an explicit system PATH before libopenconnect launches the script.
+    setenv("PATH", "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin", 1);
+
     std::cout << "PID\t" << getpid() << std::endl;
     const char* gateway = option(argc, argv, "--gateway");
     const char* protocol = option(argc, argv, "--protocol");

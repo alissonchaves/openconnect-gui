@@ -1,5 +1,11 @@
 History of user-visible changes.
 
+## [v2.2.0] (2026-12-11)
+- Fix macOS VPN script execution when launched by the privileged helper;
+- Set an explicit system and Homebrew PATH for VPN network configuration;
+- Require macOS 27.0 or newer; macOS 26.0 remains supported by v2.1.0;
+- Verify bundled Mach-O deployment targets before packaging releases.
+
 ## [v2.1.0] (2026-11-18)
 - Connect multiple VPN profiles at the same time;
 - Choose full-tunnel, server-provided or custom routes per profile, while keeping VPN server routes on the internet connection;

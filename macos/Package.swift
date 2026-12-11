@@ -55,7 +55,7 @@ let package = Package(
             name: "OpenConnectMac",
             dependencies: ["OpenConnectCoreC"],
             path: ".",
-            exclude: ["README.md", "Package.swift", "CoreBridge", "Assets", "build-native-app.sh", "build-native-release.sh", "install-native-app.sh", "bundle-homebrew-dependencies.sh", "update-build-dependencies.sh", "Brewfile.native"]
+            exclude: ["README.md", "Package.swift", "CoreBridge", "Assets", "build-native-app.sh", "build-native-release.sh", "install-native-app.sh", "bundle-homebrew-dependencies.sh", "update-build-dependencies.sh", "verify-macos-minimum.sh", "Brewfile.native"]
         )
     ]
 )

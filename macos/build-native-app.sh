@@ -17,11 +17,11 @@ fi
 output="$1"
 configuration="${2:-release}"
 bundle_version="${APP_BUNDLE_VERSION:-$(date +%s)}"
-app_version="${APP_VERSION:-2.1.0}"
+app_version="${APP_VERSION:-2.2.0}"
 # Release bundles are self-contained by default. Set this to 0 only for a
 # development build that intentionally uses Homebrew at runtime.
 BUNDLE_HOMEBREW_DEPENDENCIES="${BUNDLE_HOMEBREW_DEPENDENCIES:-1}"
-MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-26.0}"
+MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-27.0}"
 export MACOSX_DEPLOYMENT_TARGET
 icon_resource="OpenConnectIcon-${bundle_version}"
 package_root="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
@@ -36,6 +36,7 @@ if [ ! -x "$binary" ]; then
 fi
 
 bundle="$output/OpenConnectMac.app"
+rm -rf "$bundle"
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
 cp "$binary" "$bundle/Contents/MacOS/OpenConnectMac"
 
@@ -98,7 +99,7 @@ cat > "$bundle/Contents/Info.plist" <<'PLIST'
     <key>CFBundleIconName</key>
     <string>OpenConnectIcon</string>
     <key>LSMinimumSystemVersion</key>
-    <string>26.0</string>
+    <string>$MACOSX_DEPLOYMENT_TARGET</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSUserNotificationAlertStyle</key>
@@ -110,6 +111,7 @@ cat > "$bundle/Contents/Info.plist" <<'PLIST'
 PLIST
 
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $app_version" "$bundle/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :LSMinimumSystemVersion $MACOSX_DEPLOYMENT_TARGET" "$bundle/Contents/Info.plist"
 # The notification center caches the icon by bundle identifier and version.
 # Bump the bundle version for each local build so the current icon is used
 # while retaining the existing notification permission for this bundle ID.
@@ -153,6 +155,8 @@ if [ "${BUNDLE_HOMEBREW_DEPENDENCIES:-0}" = "1" ]; then
     install -m 755 "$openvpn_binary" "$bundle/Contents/MacOS/openvpn"
     "$package_root/bundle-homebrew-dependencies.sh" "$bundle"
 fi
+
+"$package_root/verify-macos-minimum.sh" "$bundle" "$MACOSX_DEPLOYMENT_TARGET"
 
 signing_identity="${CODESIGN_IDENTITY:--}"
 if [ -n "${CODESIGN_IDENTITY:-}" ]; then
