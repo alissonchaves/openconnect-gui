@@ -17,7 +17,7 @@ fi
 output="$1"
 configuration="${2:-release}"
 bundle_version="${APP_BUNDLE_VERSION:-$(date +%s)}"
-app_version="${APP_VERSION:-2.2.1}"
+app_version="${APP_VERSION:-2.2.2}"
 # Release bundles are self-contained by default. Set this to 0 only for a
 # development build that intentionally uses Homebrew at runtime.
 BUNDLE_HOMEBREW_DEPENDENCIES="${BUNDLE_HOMEBREW_DEPENDENCIES:-1}"

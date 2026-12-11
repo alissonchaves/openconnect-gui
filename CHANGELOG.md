@@ -1,5 +1,8 @@
 History of user-visible changes.
 
+## [v2.2.2] (2026-12-11)
+- Quote the bundled vpnc-script path so spaces in the macOS app name do not prevent execution.
+
 ## [v2.2.1] (2026-12-11)
 - Ensure the bundled macOS VPN script has a complete PATH when OpenConnect sanitizes its environment.
 

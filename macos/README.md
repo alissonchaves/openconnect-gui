@@ -5,7 +5,7 @@ core. The macOS app uses the C bridge in `CoreBridge`.
 
 ## Requirements
 
-- macOS 27.0 or newer for version 2.2.1; version 2.1.0 remains the release for macOS 26.0;
+- macOS 27.0 or newer for version 2.2.2; version 2.1.0 remains the release for macOS 26.0;
 - Apple Silicon (ARM64);
 - Xcode Command Line Tools, including Swift 5.9 or newer;
 - CMake and a C++17 compiler;

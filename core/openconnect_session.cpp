@@ -575,6 +575,9 @@ void OpenConnectSession::setup_tun(void* userdata)
     const char* script = session->profile_.vpnc_script.empty()
         ? "/opt/homebrew/etc/vpnc/vpnc-script"
         : session->profile_.vpnc_script.c_str();
+    // libopenconnect runs the configured script through `/bin/sh -c`, so
+    // quote the bundle path as one shell word (the app bundle name has spaces).
+    const std::string script_command = shell_quote(script);
     if (session->profile_.route_policy != 0) {
         // The bundled vpnc-script consumes the same split-include variables
         // for server routes and user-selected routes. It also adds a host
@@ -617,7 +620,7 @@ void OpenConnectSession::setup_tun(void* userdata)
             setenv((key + "MASKLEN").c_str(), std::to_string(prefix).c_str(), 1);
         }
     }
-    if (openconnect_setup_tun_device(session->vpninfo_, script, nullptr) != 0) {
+    if (openconnect_setup_tun_device(session->vpninfo_, script_command.c_str(), nullptr) != 0) {
         session->setup_failed_.store(true);
         session->disconnect_requested_.store(true);
         if (session->events_ != nullptr) {

@@ -19,7 +19,7 @@ OPENCONNECT_CORE_HELPER="$core_build/openconnect-core-helper" \
 OPENVPN_CORE_HELPER="$core_build/openvpn-core-helper" \
   "$package_root/macos/build-native-app.sh" "$output" release
 
-version="${APP_VERSION:-2.2.1}"
+version="${APP_VERSION:-2.2.2}"
 archive="$(dirname "$output")/openconnect-gui-${version}-macos-arm64.zip"
 checksum="${archive}.sha256"
 

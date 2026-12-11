@@ -3,8 +3,8 @@ require "fileutils"
 cask "openconnect-gui" do
   arch arm: "arm64"
 
-  version "2.2.1"
-  sha256 "2a6df5a807062ad4e92120557aa36820c0f1cc983d1f33607bd54699c9cdb361"
+  version "2.2.2"
+  sha256 "39b2e3ab12a2e20badbef9828942509a111ae9ed4ea8a440102aa03f8d359b10"
 
   url "https://github.com/alissonchaves/openconnect-gui/releases/download/v#{version}/openconnect-gui-#{version}-macos-#{arch}.zip"
   name "OpenConnect for Mac"
@@ -17,7 +17,7 @@ cask "openconnect-gui" do
   preflight do
     installed = MacOS.full_version.to_s.split(".").map(&:to_i)
     if (installed <=> [27, 0]) == -1
-      raise "OpenConnect for Mac 2.2.1 requires macOS 27.0 or newer; detected #{MacOS.full_version}"
+      raise "OpenConnect for Mac 2.2.2 requires macOS 27.0 or newer; detected #{MacOS.full_version}"
     end
 
     legacy_paths = [
