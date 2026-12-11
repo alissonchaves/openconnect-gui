@@ -16,9 +16,9 @@ cask "openconnect-gui" do
   depends_on macos: :tahoe
 
   preflight do
-    installed = MacOS.version.to_s.split(".").map(&:to_i)
+    installed = MacOS.full_version.to_s.split(".").map(&:to_i)
     if (installed <=> [27, 0]) == -1
-      raise "OpenConnect for Mac 2.2.0 requires macOS 27.0 or newer; detected #{MacOS.version}"
+      raise "OpenConnect for Mac 2.2.0 requires macOS 27.0 or newer; detected #{MacOS.full_version}"
     end
 
     legacy_paths = [
