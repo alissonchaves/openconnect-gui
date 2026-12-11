@@ -17,7 +17,7 @@ fi
 output="$1"
 configuration="${2:-release}"
 bundle_version="${APP_BUNDLE_VERSION:-$(date +%s)}"
-app_version="${APP_VERSION:-2.2.0}"
+app_version="${APP_VERSION:-2.2.1}"
 # Release bundles are self-contained by default. Set this to 0 only for a
 # development build that intentionally uses Homebrew at runtime.
 BUNDLE_HOMEBREW_DEPENDENCIES="${BUNDLE_HOMEBREW_DEPENDENCIES:-1}"
@@ -131,6 +131,13 @@ fi
 
 if [ -n "$script" ] && [ -x "$script" ]; then
     install -m 755 "$script" "$bundle/Contents/Resources/vpnc-script"
+    # libopenconnect may launch vpnc-script with a sanitized environment.
+    # Keep system utilities available without relying on inherited PATH.
+    /usr/bin/sed -i '' 's|^PATH=/sbin:/usr/sbin:\$PATH$|PATH=/usr/bin:/bin:/usr/sbin:/sbin|' "$bundle/Contents/Resources/vpnc-script"
+    if ! /usr/bin/grep -Fqx 'PATH=/usr/bin:/bin:/usr/sbin:/sbin' "$bundle/Contents/Resources/vpnc-script"; then
+        echo "error: could not set a complete PATH in bundled vpnc-script" >&2
+        exit 1
+    fi
 else
     echo "warning: vpnc-script not found; bundle requires it at runtime" >&2
 fi

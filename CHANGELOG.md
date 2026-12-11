@@ -1,5 +1,8 @@
 History of user-visible changes.
 
+## [v2.2.1] (2026-12-11)
+- Ensure the bundled macOS VPN script has a complete PATH when OpenConnect sanitizes its environment.
+
 ## [v2.2.0] (2026-12-11)
 - Fix macOS VPN script execution when launched by the privileged helper;
 - Set an explicit system and Homebrew PATH for VPN network configuration;
